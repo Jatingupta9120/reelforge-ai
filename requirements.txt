@@ -1,0 +1,11 @@
+# core (small)
+pyyaml>=6
+pillow>=10
+tzdata  # time zones on Windows
+requests>=2.31
+# transcription (~100 MB + whisper model download on first run)
+faster-whisper>=1.0
+# optional review UI (terminal fallback if missing)
+# streamlit>=1.35
+# dev
+pytest>=8

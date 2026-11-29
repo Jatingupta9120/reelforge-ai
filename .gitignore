@@ -1,0 +1,24 @@
+# secrets — never commit
+.env
+.secrets/
+*.token.json
+# local data
+.venv/
+inbox/
+out/
+cache/
+logs/
+assets/me.*
+config.yaml
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# personal data (learned from your reviews / eval references)
+learning/
+evals/golden/
+evals/results.jsonl
+posting/
+
+# personal run prompt (paths on this laptop)
+VIDEO_PROMPT.md

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Autopilot Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a technical diagram for the creator and anyone helping him
+   IDEA a transit map: the video rides one line through 15 stations, two stops are staffed by you
+   PICTURE the route map on the brand navy band, tools tagged on stations, exits fanning to platforms
+   COLOUR brand navy #0B0F1A field, mint #5CFFB0 route, yellow #FFD600 for your stops, white ink
+   TYPE Poppins 800 titles + Poppins text (the channel's own font)
+   LAYOUT title over full-width map band; then steps table, platforms and safety in two columns; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070a12);--ink:light-dark(#0B0F1A,#eef2f7);--soft:light-dark(#4a5263,#a9b2c3);--rule:light-dark(#e3e7ee,#1c2333);--navy:#0B0F1A;--mint:#5CFFB0;--mintink:light-dark(#0a7a4a,#5CFFB0);--yel:#FFD600;--panel:light-dark(#f4f7f5,#0e1320)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+.lead{max-width:62ch;color:var(--soft);margin:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0;list-style:none}
+.facts b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.facts span{font-size:13px;color:var(--soft)}
+.map{background:var(--navy);color:#fff;padding-block:24px}
+.scroll{overflow-x:auto}
+.map svg{display:block;width:100%;min-width:900px;height:auto}
+.map svg text{font-family:Poppins,system-ui,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:#c9d2e3;margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+figcaption{font-size:14px;color:#c9d2e3;margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+td.n{font-weight:800;color:var(--mintink);width:2.2em}
+tr.you td{background:color-mix(in srgb,var(--yel) 22%,transparent)}
+code{font-size:13px;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin-bottom:24px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:6px 0}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px}.stack tr{border-bottom:1px solid var(--rule)}td.n{width:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>One video in, a week of posts out</h1>
+    <p class="lead">How creator-autopilot turns one raw Hinglish talking-head video for Codes with Jatin into a long YouTube video, daily Shorts and Reels, captions, covers and post text. Everything runs on the laptop; you approve twice, and nothing goes public without your click.</p>
+  </div>
+  <ul class="facts">
+    <li><b>15</b><span>steps, each saved</span></li>
+    <li><b>2</b><span>stops that need you</span></li>
+    <li><b>0</b><span>posts made public by the tool</span></li>
+  </ul>
+</div></header>
+
+<section class="map band" aria-label="Pipeline map"><div class="wrap">
+  <figure style="margin:0">
+    <div class="scroll"><svg id="map" viewBox="0 0 1240 672" role="img" aria-label="The video travels one route through 15 steps on the laptop, stopping twice for your approval, then leaves through upload folders and a private YouTube draft."></svg></div>
+    <div class="key"><span><i style="background:var(--mint)"></i>automatic step</span><span><i style="background:var(--yel)"></i>stops for you</span><span><i style="background:#fff"></i>tool used at that step</span></div>
+    <figcaption>The route of one video: top line left to right, bottom line back, then out to the platforms.</figcaption>
+  </figure>
+</div></section>
+
+<main class="band"><div class="wrap cols">
+  <section>
+    <h2>What each step does</h2>
+    <table class="stack"><thead><tr><th>#</th><th>Step</th><th>Uses</th><th>Saves</th></tr></thead><tbody id="steps"></tbody></table>
+    <p class="note">Each step records a fingerprint of its inputs and settings. A re-run skips what has not changed and resumes from the first step that did, so a crash never means starting over.</p>
+  </section>
+  <section>
+    <h2>Where posts go</h2>
+    <table class="stack"><thead><tr><th>Platform</th><th>How it gets there</th><th>Goes live by</th></tr></thead><tbody id="plat"></tbody></table>
+    <div class="panel" style="margin-top:24px">
+      <h2 style="font-size:19px">Safety built in</h2>
+      <ul>
+        <li>Draft mode: YouTube uploads arrive <b>private</b>; the tool never makes anything public.</li>
+        <li>Videos already on the channel are never edited or deleted.</li>
+        <li>Posting limits and gaps per platform, so accounts are not flagged.</li>
+        <li>Keys in <code>.env</code> and logins in <code>.secrets/</code> stay on the laptop.</li>
+        <li>Upload folders keep history; replaced files move to <code>posting/_replaced/</code>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:19px">Where it runs</h2>
+      <ul>
+        <li>Windows laptop, Ubuntu in WSL; Ryzen 7 5800HS, no NVIDIA GPU.</li>
+        <li>WSL has 7.6 GB of RAM; the large speech model is the heaviest moment.</li>
+        <li>4K input gives a 4K long video and full-screen Shorts; smaller input is never upscaled.</li>
+        <li>AI writing goes through Claude Code on your plan, then Ollama, then simple rules as fallbacks.</li>
+      </ul>
+    </div>
+  </section>
+</div></main>
+
+<script>
+{
+const steps=[
+ [1,"Inspect","ffprobe","Size, length, audio level, silences","inspect.json"],
+ [2,"Transcribe","Whisper","Speech to words: medium, then large-v3 as second opinion and repair","transcript_raw.json"],
+ [3,"Clean transcript","Claude","Fixes misheard tech words (GitHub, LPA, Naukri)","transcript.json"],
+ [4,"Edit plan","cut rules","Cuts long pauses, ums and repeats","edl.json"],
+ [5,"Render long video","ffmpeg","16:9 master with clean audio, 4K when the source is 4K","master_16x9.mp4"],
+ [6,"Vertical frame","Pillow","Brand header and footer for 9:16","frame_overlay.png"],
+ [7,"Find clips","Claude","Best 5 to 8 moments, 3 hook lines each, in your words","clips.json"],
+ [8,"Review clips","You","Approve clips and pick each hook","approval"],
+ [9,"Shorts + captions","ffmpeg","Each clip in two lengths, word-by-word mint captions, zooms","clip videos"],
+ [10,"Covers","Pillow","Thumbnails with your photo and bold text","cover images"],
+ [11,"Post text","Claude","Title, description, tags, captions per platform","copy.json"],
+ [12,"Review text","You","Approve or edit the text","approval"],
+ [13,"Calendar","policy","One Short a day, long video on Sunday, within limits","calendar.json"],
+ [14,"Package","files","Day folders and posting/<platform>/<date>/","posting/"],
+ [15,"Report","","Summary, timings and warnings","report.md"]];
+const plat=[
+ ["YouTube long + Shorts","Private draft uploaded through the API to @codeswithjatin","You, in YouTube Studio"],
+ ["Instagram Reels","Folder posting/instagram_reels/<date>/","You post or schedule"],
+ ["Facebook","Shared automatically from Instagram","Instagram post"],
+ ["Threads","Share to Threads switch, or paste the caption","You"],
+ ["LinkedIn, X","Text in the day folder","You"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("steps").innerHTML=steps.map(s=>`<tr class="${s[2]==="You"?"you":""}"><td class="n" data-l="#">${s[0]}</td><td data-l="Step"><b>${esc(s[1])}</b><br><span style="color:var(--soft)">${esc(s[3])}</span></td><td data-l="Uses">${esc(s[2]||"-")}</td><td data-l="Saves"><code>${esc(s[4])}</code></td></tr>`).join("");
+document.getElementById("plat").innerHTML=plat.map(p=>`<tr><td data-l="Platform"><b>${esc(p[0])}</b></td><td data-l="How">${esc(p[1])}</td><td data-l="Live by">${esc(p[2])}</td></tr>`).join("");
+
+const M="#5CFFB0",Y="#FFD600",W="#ffffff",D="#8f9bb3";
+const y1=190,y2=410,xs=[150,283,416,549,682,815,948,1081];
+const pos={};
+steps.forEach((s,i)=>{pos[s[0]]=i<8?[xs[i],y1]:[xs[7-(i-8)],y2];});
+let g="";
+g+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${W}"/></marker></defs>`;
+const zone=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#ffffff" fill-opacity=".05"/><text x="${x+14}" y="${y+24}" font-size="13" font-weight="600" fill="${D}">${t}</text>`;
+g+=zone(98,92,500,170,"Understand the video");
+g+=zone(616,92,385,170,"Make the edits");
+g+=zone(498,312,620,170,"Make the posts");
+g+=zone(98,312,385,170,"Plan and ship");
+g+=`<rect x="10" y="${y1-34}" width="78" height="68" rx="10" fill="none" stroke="${W}" stroke-width="2"/><text x="49" y="${y1-6}" text-anchor="middle" font-size="13" font-weight="800" fill="${W}">Raw</text><text x="49" y="${y1+12}" text-anchor="middle" font-size="13" font-weight="800" fill="${W}">video</text><text x="49" y="${y1+58}" text-anchor="middle" font-size="11" fill="${D}">inbox/</text>`;
+g+=`<line x1="90" y1="${y1}" x2="${xs[0]-20}" y2="${y1}" stroke="${M}" stroke-width="8" stroke-linecap="round"/>`;
+g+=`<path d="M${xs[0]} ${y1}H${xs[7]}C1170 ${y1} 1170 ${y2} ${xs[7]} ${y2}H${xs[0]}" fill="none" stroke="${M}" stroke-width="8" stroke-linejoin="round"/>`;
+steps.forEach(s=>{const [x,y]=pos[s[0]];const you=s[2]==="You";
+ g+=`<circle cx="${x}" cy="${y}" r="${you?22:17}" fill="${you?Y:"#0B0F1A"}" stroke="${you?Y:M}" stroke-width="5"/>`;
+ g+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${you?"#0B0F1A":W}">${s[0]}</text>`;
+ const words=s[1].split(" ");const l1=words.length>2?words.slice(0,2).join(" "):words[0];const l2=words.length>2?words.slice(2).join(" "):words.slice(1).join(" ");
+ g+=`<text x="${x}" y="${y+44}" text-anchor="middle" font-size="13" font-weight="600" fill="${W}">${esc(l1)}</text>`;
+ if(l2)g+=`<text x="${x}" y="${y+60}" text-anchor="middle" font-size="13" font-weight="600" fill="${W}">${esc(l2)}</text>`;
+ if(s[2]&&!you)g+=`<text x="${x}" y="${y-30}" text-anchor="middle" font-size="12" fill="${you?Y:"#c9d2e3"}">${esc(s[2])}</text>`;
+ if(you)g+=`<text x="${x}" y="${y-34}" text-anchor="middle" font-size="12" font-weight="800" fill="${Y}">YOU</text>`;});
+const [px,py]=pos[14];
+g+=`<path d="M${px} ${py+66}V552" stroke="${W}" stroke-width="2" marker-end="url(#ar)" fill="none"/>`;
+const box=(x,y,w,t1,t2,c)=>`<rect x="${x}" y="${y}" width="${w}" height="58" rx="10" fill="${c||"none"}" stroke="${W}" stroke-width="2"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" font-size="13" font-weight="800" fill="${c?"#0B0F1A":W}">${t1}</text><text x="${x+w/2}" y="${y+44}" text-anchor="middle" font-size="11" fill="${c?"#0B0F1A":"#c9d2e3"}">${t2}</text>`;
+g+=box(310,556,210,"posting/ folders","platform / date, for manual upload");
+g+=`<path d="M520 585H574" stroke="${W}" stroke-width="2" marker-end="url(#ar)"/>`;
+g+=box(578,556,150,"run.py publish","dry run first","");
+g+=`<path d="M728 572H770" stroke="${W}" stroke-width="2" marker-end="url(#ar)"/><path d="M728 598H770" stroke="${W}" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ar)"/>`;
+g+=box(774,532,200,"YouTube","private draft, you publish",M);
+g+=box(774,596,200,"Instagram Reel","you upload, dashed = by hand");
+g+=`<path d="M974 625H1010" stroke="${W}" stroke-width="2" marker-end="url(#ar)"/>`;
+g+=`<text x="1016" y="619" font-size="13" font-weight="600" fill="${W}">Facebook (auto)</text><text x="1016" y="637" font-size="13" font-weight="600" fill="${W}">Threads (switch)</text>`;
+g+=`<text x="1180" y="${(y1+y2)/2+5}" font-size="12" fill="${D}" text-anchor="middle">back</text>`;
+document.getElementById("map").innerHTML=g;
+}
+</script>
+</body>
+</html>

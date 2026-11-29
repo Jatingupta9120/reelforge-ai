@@ -1,0 +1,152 @@
+# creator-autopilot configuration.
+# setup.py copies this to config.yaml and fills in your answers.
+# Any key you leave out of config.yaml falls back to the value here.
+# SECRETS (API keys, tokens) NEVER go in this file: they go in .env (see .env.example).
+
+creator:
+  name: Your Name
+  channel_name: "Your Channel | Your Niche"
+  niche: how developers get remote tech jobs   # one line: what your channel helps people do
+  language: hinglish          # hinglish | hindi | english (sets the whisper language too)
+  caption_script: roman       # roman (Roman Hinglish) | devanagari | english
+  audience: freshers and working developers in India
+  goal: personal brand and channel growth
+  never_cover: []             # topics the AI must never write about
+  city: ""                    # location tag only, never an address
+  country: India
+  business_email: ""          # shown in descriptions only if set
+  links:
+    youtube: ""
+    instagram: ""
+    x: ""
+  handles:
+    youtube: ""
+    instagram: ""
+    x: ""
+  face_on_covers: true
+  photo_path: assets/me.jpg   # sharp photo of you, used on covers
+  default_hashtags: ["#remotejobs", "#softwareengineer", "#techjobs", "#developers"]
+
+brand:
+  navy: "#0B0F1A"
+  mint: "#5CFFB0"
+  white: "#FFFFFF"
+  yellow: "#FFD600"
+  red: "#FF2D2D"
+  font: assets/fonts/Poppins-Bold.ttf
+  header_lines: ["YOUR CHANNEL", "YOUR NICHE"]
+  footer_lines: ["@yourhandle", "Follow for more"]
+
+# Platforms in use. Each name must match a module in autopilot/platforms/.
+# To add a platform later: drop one file into autopilot/platforms/, add its name here,
+# put its keys in .env.  Nothing else changes.
+platforms:
+  enabled: [youtube, instagram, facebook, threads, x, linkedin]
+  instagram_is_professional: true    # Creator/Business account (needed for API posting)
+  instagram_linked_to_page: true
+
+schedule:
+  timezone: Asia/Calcutta
+  shorts_per_day: 1
+  shorts_times: ["19:30"]     # one entry per post per day
+  long_video_day: Sunday
+  long_video_time: "10:30"
+  daily_job_time: "02:00"     # Task Scheduler: pipeline run
+  publish_job_time: "19:15"   # Task Scheduler: publish approved posts that are due
+  start_date: ""              # YYYY-MM-DD of the first post; empty = tomorrow
+
+transcribe:
+  model: medium               # main model: medium | large-v3 | small (faster)
+  second_opinion: large-v3    # also transcribe with this model; Claude uses it to settle unclear words
+                              # and the self-repair tries it when the main model fails ("" = off)
+  compute_type: int8
+  device: cpu
+  language: auto              # auto | hi | en
+  cpu_threads: 6              # leaves 2 cores free on the 8-core laptop
+  low_confidence: 0.55        # raw words under this probability are flagged for review
+  very_low_confidence: 0.3    # after Claude cleanup: flag only these + words Claude was unsure about
+  # Words you say often. Whisper is primed with them, and the clean_transcript stage
+  # (Claude) uses them to fix misheard tech terms. Add your own.
+  vocabulary: [GitHub, LinkedIn, Naukri, NCS, DSA, LeetCode, resume, remote, remotely, interview, recruiter,
+               fresher, LPA, startup, freelancing, Upwork, portfolio, frontend, backend, full stack, React,
+               Node.js, Python, JavaScript, AI]
+
+edit:
+  silence_db: -33
+  silence_min: 0.18
+  cut_pause_min: 0.45         # pauses this long or longer get cut
+  keep_pause: 0.2             # how much of a cut pause is kept
+  fade: 0.03
+  fillers: ["um", "umm", "uh", "uhh", "hmm", "matlab matlab", "basically basically"]
+
+render:
+  crf: 17
+  long_resolution: auto       # auto (4K source -> 4K master, never upscales) | 1080 | 1440 | 2160
+  preset: medium
+  fps: 30
+  audio_bitrate: 192k
+  threads: 6
+  music_path: ""              # royalty-free track you own; empty = no music
+  music_db: -22
+
+vertical:
+  mode: auto                  # auto (crop for 1440p/4K sources, blur_window below) | crop | blur_window
+  crop_x: 0.5                 # crop mode: where you sit left-right (0 = left edge, 0.5 = centre, 1 = right)
+  zoom_min_s: 7
+  zoom_max_s: 13
+  zoom_amount: 0.08
+  render_full: false          # also render a full-length vertical master
+
+clips:
+  min_s: 25
+  max_s: 45
+  count_min: 5
+  count_max: 8
+  hook_variants: 3            # opening lines offered per clip (all in your own words); you pick one
+  short_min_s: 15             # also render a SHORT version of each clip (same hook, ends earlier)
+  short_max_s: 25
+  post_version: alternate     # which version the calendar posts: full | short | alternate (A/B test by day)
+
+captions:
+  words_per_chunk: 3
+  font_size: 72
+  margin_v: 430               # distance from the bottom; keeps captions in the lower-middle safe zone
+
+brain:
+  backends: [claude_cli, ollama, rules]   # tried in order
+  claude_model: ""            # empty = your Claude Code default
+  timeout_s: 240
+  retries: 3
+  ollama_model: llama3.1:8b
+
+review:
+  ui: auto                    # auto (streamlit if installed) | streamlit | terminal
+
+publishing:
+  # NOTHING IS EVER POSTED INSTANTLY BY DEFAULT.
+  #   manual    -> no API calls. You get a dated package and post/schedule it yourself
+  #                (YouTube Studio, Meta Business Suite).               <- default, safest
+  #   draft     -> uploads where the platform has a private draft (YouTube private,
+  #                Facebook draft). You review and press publish yourself.
+  #   scheduled -> like draft, but sets the publish time (YouTube publishAt, Facebook
+  #                scheduled). You can still edit/cancel it in Studio/Business Suite.
+  # Instagram, Threads, X and LinkedIn APIs can only post instantly, so in every mode
+  # they stay manual unless you set allow_instant: true (not recommended).
+  mode: manual
+  allow_instant: false
+  export_dir: posting         # posting/<platform>/<date>/ upload folders (history: never deleted)
+  youtube_category_id: "27"   # Education
+  lead_minutes: 30
+  public_base_url: ""         # Instagram needs a public video URL (only with allow_instant)
+  meta_graph_version: v21.0
+  linkedin_version: "202411"
+
+# Account-safety rules checked before anything is packaged or uploaded.
+policy:
+  max_posts_per_day: {youtube: 2, instagram: 2, facebook: 2, threads: 3, x: 5, linkedin: 1}
+  min_gap_minutes: 120        # between two posts on the same platform
+  max_hashtags: {youtube: 5, instagram: 5, facebook: 5, threads: 1, x: 2, linkedin: 5}
+  api_pause_seconds: 5        # pause between API calls (gentle on rate limits)
+  # Meta demotes engagement bait; these phrases are rejected in generated copy.
+  banned_phrases: ["tag a friend", "like if", "share if", "comment yes", "type yes", "follow for follow",
+                   "f4f", "l4l", "like for like", "sub4sub", "100% guaranteed", "guaranteed job"]
