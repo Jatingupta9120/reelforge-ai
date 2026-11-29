@@ -197,8 +197,9 @@ I'm **Jatin Gupta**, a software engineer building AI products: LLM pipelines, ag
 I built this to run my own channel, [Codes with Jatin](https://www.youtube.com/@CodesWithJatin), where I help
 developers land remote tech jobs.
 
-**Open to:** AI engineering roles, founding-engineer roles, and freelance builds (LLM apps, AI agents, content
-and workflow automation). If you are a founder with a problem like this one, reach out.
+**Open to:** full-stack, backend, AI engineer, forward-deployed and founding-engineer roles, on-site in India or
+remote worldwide, as full-time, part-time or freelance (LLM apps, AI agents, content and workflow automation). If
+you are a founder with a problem like this one, reach out.
 
 - Email: [jatin.gupta.engineer@gmail.com](mailto:jatin.gupta.engineer@gmail.com)
 - LinkedIn: [jatin-gupta9120](https://www.linkedin.com/in/jatin-gupta9120/)
