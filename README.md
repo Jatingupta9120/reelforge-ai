@@ -22,6 +22,26 @@ flowchart LR
     N --> Q[publish: YouTube private draft]
 ```
 
+
+## Demo: a real run
+
+A 3-minute Hinglish talking-head recording (1080x608, recorded too loud) went in. Out came a cleaned long video,
+3 captioned Shorts (plus shorter A/B versions), covers, a thumbnail and post text for six platforms, scheduled over
+four days.
+
+![Original frame on the left, finished Short on the right](docs/demo/before_after.jpg)
+
+*Left: the raw recording. Right: the finished 9:16 Short, with brand frame, zoom and word-by-word captions.*
+
+![Generated YouTube thumbnail](docs/demo/thumbnail.jpg)
+
+| Measured on one run | |
+|---|---|
+| Input | 3:04 talking-head video |
+| Output | 1 long video, 3 Shorts/Reels (+2 short versions), 4 covers, 1 thumbnail, copy for 6 platforms, 4-day calendar |
+| Machine time | ~53 min on a laptop (Ryzen 7 5800HS, 7.6 GB RAM in WSL, no GPU): transcription ~41 min, editing and render ~10 min |
+| Human time | ~5 min across two reviews |
+
 ## What makes it interesting
 
 - **Two-model transcription with self-repair.** faster-whisper `medium` transcribes, then low-coverage regions
